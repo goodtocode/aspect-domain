@@ -26,7 +26,8 @@ public sealed class SecuredVersionedEntityTests
             bool isPinned,
             bool isFrozen)
             : base(id, canonicalKey, rowKey, ownerId, tenantId, createdBy, createdOn, timestamp,
-                   version, previousVersionId, isLatest, isPinned, isFrozen) { }
+                   version, previousVersionId, isLatest, isPinned, isFrozen)
+        { }
 
         protected override TestSecuredVersionedEntity CreateNextVersionCore() =>
             new(Guid.NewGuid(), CanonicalKey, null, OwnerId, TenantId, CreatedBy,
@@ -329,7 +330,8 @@ public sealed class SecuredVersionedEntityTests
             bool isPinned,
             bool isFrozen)
             : base(id, canonicalKey, rowKey, ownerId, tenantId, createdBy, createdOn, timestamp,
-                   version, previousVersionId, isLatest, isPinned, isFrozen) { }
+                   version, previousVersionId, isLatest, isPinned, isFrozen)
+        { }
 
         protected override HookedSecuredVersionedEntity CreateNextVersionCore() =>
             new(Guid.NewGuid(), CanonicalKey, null, OwnerId, TenantId, CreatedBy,
@@ -380,7 +382,8 @@ public sealed class SecuredVersionedEntityTests
             bool isPinned,
             bool isFrozen)
             : base(id, canonicalKey, rowKey, ownerId, tenantId, createdBy, createdOn, timestamp,
-                   version, previousVersionId, isLatest, isPinned, isFrozen) { }
+                   version, previousVersionId, isLatest, isPinned, isFrozen)
+        { }
 
         protected override NoopSecuredVersionedEntity CreateNextVersionCore() =>
             new(Guid.NewGuid(), CanonicalKey, null, OwnerId, TenantId, CreatedBy,

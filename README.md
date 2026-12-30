@@ -1,14 +1,44 @@
-# Goodtocode.Domain
+﻿# Goodtocode.Domain
 
-Domain-Driven Design (DDD) base library for .NET Standard 2.1 and modern .NET projects.
+## .NET support policy
+
+- `.NET 11` is the primary/current development and validation target.
+- Libraries publish compatibility assets for the current .NET release plus the two previous LTS releases supported by this policy. Today that is `net11.0`, `net10.0`, and `net8.0`.
+- When the current .NET release is LTS, publish only the current LTS and the previous LTS.
+- When support rolls forward, retire the oldest TFM in the next major package release after consumer-impact review and CI consumer validation.
+- `net8.0` is retained as legacy LTS compatibility; it is no longer Microsoft-serviced, so new applications must not deploy on .NET 8.
+- Package dependency groups are aligned to each TFM's Microsoft major version. Net10/Net8 consumers are never required to absorb .NET 11 dependencies merely because the package author develops with the current SDK.
+
+## Framework policy
+
+The package is built with **.NET 11 as the primary/current target**, plus the two previous LTS targets:
+
+| Target | Role |
+| --- | --- |
+| `net11.0` | Primary/current STS target |
+| `net10.0` | Previous LTS compatibility target |
+| `net8.0` | Older LTS compatibility target; Microsoft no longer services .NET 8, so new deployments should not use it |
+
+When the current .NET release is LTS, the package will support the current LTS plus the previous LTS. NuGet selects the matching asset, so net8/net10 consumers are not required to move to .NET 11.
+
+Domain-Driven Design (DDD) base library for supported .NET runtimes.
 
 [![NuGet CI/CD](https://github.com/goodtocode/aspect-domain/actions/workflows/gtc-domain-nuget.yml/badge.svg)](https://github.com/goodtocode/aspect-domain/actions/workflows/gtc-domain-nuget.yml)
+## Compatibility and support
+
+| Target framework | Package support | Test coverage |
+| --- | --- | --- |
+| `net8.0` | Supported | Every CI run |
+| `net10.0` | Supported | Every CI run |
+| `net11.0` | Supported | Every CI run |
+
+Only the latest published package version receives fixes. The repository development toolchain is pinned to .NET SDK 11.0.101 in `global.json`; CI also installs the .NET 8 and .NET 10 SDKs used to validate consumers. See [SUPPORT.md](SUPPORT.md) for the support process and [SECURITY.md](SECURITY.md) for private vulnerability reporting.
 
 Goodtocode.Domain provides foundational types for building DDD, clean architecture, and event-driven systems. It includes base classes for domain entities, audit fields, domain events, secured/multi-tenant entities, and immutable versioned entities with full lifecycle management. The library is lightweight, dependency-free, and designed to work with EF Core, Cosmos DB, Table Storage, or custom repositories.
 
 ## Target Frameworks
-- Library: `netstandard2.1`
-- Tests/examples: `net10.0`
+- Library and tests: `net8.0`, `net10.0`, and `net11.0`
+
 
 ## Features
 - Domain entity base with audit fields (`CreatedOn`, `ModifiedOn`, `DeletedOn`, `Timestamp`)
@@ -316,7 +346,7 @@ See the fully working examples in the test project:
 
 ## Technologies
 - [C# .NET](https://docs.microsoft.com/en-us/dotnet/csharp/)
-- [.NET Standard](https://docs.microsoft.com/en-us/dotnet/standard/)
+- [Supported .NET runtimes](https://dotnet.microsoft.com/en-us/download/dotnet)
 
 ## Version History
 

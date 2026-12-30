@@ -401,7 +401,7 @@ public class RowLevelSecurityExample
     public void EFCoreConfigurationExample()
     {
         // This is pseudo-code showing how to configure in actual EF Core DbContext:
-        
+
         /*
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
