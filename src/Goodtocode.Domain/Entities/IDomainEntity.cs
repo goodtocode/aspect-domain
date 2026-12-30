@@ -1,4 +1,4 @@
-﻿using Goodtocode.Domain.Events;
+using Goodtocode.Domain.Events;
 
 namespace Goodtocode.Domain.Entities;
 
@@ -6,7 +6,7 @@ namespace Goodtocode.Domain.Entities;
 /// Defines the contract for a domain entity with auditing and domain event support.
 /// </summary>
 /// <typeparam name="TModel">The type of the domain model.</typeparam>
-    public interface IDomainEntity<TModel>: IAuditable
+public interface IDomainEntity<TModel> : IAuditable
 {
     /// <summary>
     /// Gets the unique identifier for the entity.

@@ -18,7 +18,7 @@ public sealed class DomainEntityDomainEventTests
         public TestEntity(Guid id, string partitionKey, string rowKey, DateTime createdOn, DateTimeOffset timestamp)
             : base(id, partitionKey, rowKey, createdOn, timestamp) { }
         public TestEntity(Guid id, string partitionKey, DateTime createdOn, DateTimeOffset timestamp)
-            : base(id, partitionKey, id.ToString(), createdOn, timestamp) { }        
+            : base(id, partitionKey, id.ToString(), createdOn, timestamp) { }
     }
     private sealed class TestEvent(TestEntity item) : IDomainEvent<TestEntity>
     {
